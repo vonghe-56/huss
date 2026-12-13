@@ -1,178 +1,72 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CNnLendar</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Huss — your study space</title>
+<meta name="theme-color" content="#f6f7fb">
 <style>
-:root{--ink:#242936;--muted:#7c8494;--line:#e8eaf0;--paper:#fff;--bg:#f6f7fb;--blue:#5277d8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
-.app{max-width:1240px;margin:34px auto;padding:0 22px}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
-.brand{font-size:27px;font-weight:850;letter-spacing:-1.2px}.brand span{color:var(--blue)}
-.header-note{color:var(--muted);font-size:13px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px #25345b08}
-.calendar{padding:22px}
-.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.month-title{font-size:22px;font-weight:750}
-.nav{display:flex;gap:8px}.nav button,.today-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;color:var(--ink)}
-.nav button:hover,.today-btn:hover{background:#f3f5fb}
-.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
-.weekdays div{text-align:center;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em;padding:8px 0}
-.day{min-height:124px;border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff;min-width:0}
-.day.other{background:#fafbfc;color:#aeb4c0}.day.today{border:2px solid var(--blue);padding:7px;background:#f8faff}
-.day-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;font-size:12px;font-weight:700}
-.add-mini{border:0;background:transparent;color:#9aa2b2;font-size:18px;line-height:1;padding:0 3px}.add-mini:hover{color:var(--blue)}
-.event{position:relative;border:1px solid transparent;border-left-width:4px;border-radius:7px;padding:5px 27px 5px 7px;margin:4px 0;font-size:11px;line-height:1.3;overflow-wrap:anywhere;cursor:pointer}
-.event-type{font-size:9px;font-weight:800;letter-spacing:.06em;margin-bottom:2px}
-.event-title{font-weight:650}.event-desc{color:#6f7787;margin-top:3px;font-size:10px}
-.event.hw{background:#edf3ff;border-color:#cbd9fb;border-left-color:#6488e5}
-.event.practice{background:#fff5df;border-color:#f4dfad;border-left-color:#e6a23c}
-.event.project{background:#f3edff;border-color:#ded0fa;border-left-color:#9670d7}
-.event.exam{background:#fff0f0;border-color:#f5cccc;border-left-color:#df6b6b}
-.event.event-type-card{background:#eaf8f1;border-color:#c8ead8;border-left-color:#48a879}
-.event.hw .event-type{color:#4167c1}.event.practice .event-type{color:#a66c13}.event.project .event-type{color:#7953b9}.event.exam .event-type{color:#bd5151}.event.event-type-card .event-type{color:#32845d}
-.event.done{opacity:.58}.event.done .event-title{text-decoration:line-through}
-.event-check{position:absolute;right:7px;top:7px;width:14px;height:14px;accent-color:#269b64;cursor:pointer}
-.event-delete{position:absolute;right:5px;bottom:3px;border:0;background:transparent;color:#9aa2b2;font-size:13px;padding:0 3px}
-.sidebar{padding:20px}.side-title{font-size:13px;font-weight:850;letter-spacing:.1em;margin:2px 0 16px}.empty{color:var(--muted);font-size:13px;padding:15px 0}
-.upcoming{border-bottom:1px solid var(--line);padding:11px 0}.upcoming:last-child{border:0}.up-date{font-size:10px;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:.06em}.up-title{font-size:13px;font-weight:700;margin:3px 0}.up-tag{font-size:10px;color:var(--muted)}
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.legend span{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:5px}.dot{width:8px;height:8px;border-radius:50%}
-.modal-backdrop{position:fixed;inset:0;background:#18203370;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-backdrop.show{display:flex}
-.modal{width:min(460px,100%);background:#fff;border-radius:18px;padding:23px;box-shadow:0 20px 70px #0003}.modal h2{font-size:20px;margin:0 0 5px}.modal-sub{color:var(--muted);font-size:12px;margin-bottom:18px}
-.field{display:block;margin:13px 0}.field span{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;outline:none;background:#fff;color:var(--ink)}.field input:focus,.field textarea:focus,.field select:focus{border-color:#8ba4ec;box-shadow:0 0 0 3px #5277d81a}.field textarea{min-height:75px;resize:vertical}
-.modal-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.right-actions{display:flex;gap:8px}.btn{border:0;border-radius:10px;padding:10px 15px;font-weight:700;font-size:13px}.btn.primary{background:var(--blue);color:#fff}.btn.secondary{background:#f0f2f7;color:var(--ink)}.btn.danger{background:#fff0f0;color:#bd5151}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{order:2}}
-@media(max-width:600px){.app{margin:18px auto;padding:0 10px}header{align-items:flex-start;flex-direction:column}.calendar{padding:10px}.weekdays,.days{gap:3px}.day{min-height:90px;padding:4px;border-radius:8px}.day.today{padding:3px}.event{padding:4px 5px;font-size:9px}.event-check{position:static;display:inline-block;width:12px;height:12px;margin:3px 0 0}.event-delete{display:none}.event-type{font-size:8px}.day-top{font-size:10px}.month-title{font-size:18px}.nav button{padding:7px 9px}}
-
-.syncbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-8px 0 18px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px}
-.syncbar input{min-width:0;width:190px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:12px}
-.syncbar button{border:0;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:700;background:#edf1fc;color:#3859a7}
-.syncbar button.primary{background:var(--blue);color:#fff}.sync-status{font-size:11px;color:var(--muted);flex:1 1 100%}
-@media(max-width:600px){.syncbar input{flex:1;width:130px}.syncbar{gap:6px}}
+:root{--ink:#252b3a;--muted:#81899a;--line:#e9ebf1;--paper:#fff;--bg:#f6f7fb;--blue:#5d78d6;--blue-soft:#edf1ff;--green:#319b75;--red:#d66c72;--amber:#d89a3b;--purple:#9270c8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1360px;margin:auto;padding:28px 28px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{font-size:27px;font-weight:850;letter-spacing:-1.2px}.brand span{color:var(--blue)}.tagline{color:var(--muted);font-size:12px;margin-top:2px}.topright{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.status{font-size:11px;color:var(--muted)}.auth{display:flex;gap:6px;flex-wrap:wrap}.auth input{width:145px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:12px}.btn{border:0;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:750}.primary{background:var(--blue);color:#fff}.soft{background:var(--blue-soft);color:#405cae}.plain{background:#f0f2f7;color:var(--ink)}.danger{background:#fff0f0;color:#bc555c}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 14px;border-radius:10px;font-weight:700;font-size:13px}.tab.active{background:#fff;color:var(--blue);border-color:var(--line);box-shadow:0 3px 12px #25345b08}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px #25345b08;padding:20px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}.stack{display:grid;gap:18px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.sectionhead h2,.panel h2{font-size:17px;margin:0;font-weight:800}.muted{color:var(--muted)}.small{font-size:11px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat{padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff}.stat .n{font-size:25px;font-weight:850;letter-spacing:-1px}.stat .k{font-size:11px;color:var(--muted);margin-top:2px}.progress{height:7px;border-radius:20px;background:#edf0f6;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;background:var(--blue);border-radius:20px}.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.month{font-size:20px;font-weight:800}.nav{display:flex;gap:6px}.nav button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px}.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.weekdays div{text-align:center;color:var(--muted);font-size:10px;font-weight:800;padding:6px}.day{min-height:112px;border:1px solid var(--line);border-radius:10px;padding:7px;min-width:0}.day.other{background:#fafbfc;color:#aeb4c0}.day.today{border:2px solid var(--blue);padding:6px;background:#f8faff}.daytop{display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:5px}.miniadd{border:0;background:transparent;color:#a3aaba;font-size:17px;line-height:1}.event{border-radius:6px;padding:4px 6px;margin:4px 0;font-size:10px;line-height:1.3;cursor:pointer;overflow-wrap:anywhere;border-left:3px solid}.event.hw{background:#edf3ff;border-color:#6687df}.event.practice{background:#fff5df;border-color:#dfa03d}.event.project{background:#f3edff;border-color:#9670d7}.event.exam{background:#fff0f0;border-color:#db7378}.event.event{background:#eaf8f1;border-color:#48a879}.event.done{opacity:.55;text-decoration:line-through}.event b{display:block}.event small{color:#737b8b}.upcoming{padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}.upcoming:last-child{border:0}.upcoming .date{font-size:10px;color:var(--muted);font-weight:800;text-transform:uppercase}.upcoming b{display:block;margin:3px 0;font-size:13px}.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#f0f2f7;color:#687184;font-size:10px;font-weight:750}.tasklist{display:grid;gap:8px}.task{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px}.task input{margin-top:3px;accent-color:var(--green)}.taskmain{flex:1;min-width:0}.tasktitle{font-weight:750;overflow-wrap:anywhere}.taskmeta{font-size:11px;color:var(--muted);margin-top:3px}.task.done .tasktitle{text-decoration:line-through;color:#9aa1af}.taskactions{display:flex;gap:5px}.iconbtn{border:0;background:#f4f5f9;border-radius:8px;padding:5px 8px;color:#667085}.empty{padding:20px 5px;color:var(--muted);text-align:center;font-size:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.field{display:block;margin:10px 0}.field.full{grid-column:1/-1}.field span{display:block;font-size:11px;font-weight:750;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff;color:var(--ink);outline:none}.field textarea{min-height:65px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#91a6e9;box-shadow:0 0 0 3px #5d78d61a}.actions{display:flex;justify-content:flex-end;gap:7px;margin-top:14px}.timer{text-align:center;padding:25px 10px}.timerlabel{font-size:12px;color:var(--muted);font-weight:750;letter-spacing:.1em}.clock{font-size:clamp(56px,10vw,86px);font-weight:850;letter-spacing:-5px;line-height:1.25;margin:10px 0}.timerhint{color:var(--muted);font-size:12px}.timerbuttons{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:20px}.subjectrow{display:flex;align-items:center;gap:10px;margin:12px 0}.subjectrow span:first-child{width:90px;font-size:12px;font-weight:700}.bar{height:9px;flex:1;background:#edf0f6;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:#8197e2;border-radius:20px}.modalbg{position:fixed;inset:0;background:#18203370;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modalbg.show{display:flex}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:22px;box-shadow:0 20px 70px #0003}.modal h2{margin:0 0 4px;font-size:19px}.modalfoot{display:flex;justify-content:space-between;gap:8px;margin-top:16px}.modalfoot>div{display:flex;gap:7px}.notice{background:#f7f8fc;border:1px solid var(--line);padding:12px;border-radius:12px;color:#697286;font-size:11px;margin-top:12px}.hidden{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.shell{padding:18px 10px 40px}.top{align-items:flex-start;flex-direction:column}.topright{width:100%}.auth input{flex:1;min-width:120px}.panel{padding:13px}.weekdays,.days{gap:3px}.day{min-height:82px;padding:4px}.day.today{padding:3px}.event{font-size:9px;padding:3px}.event small{display:none}.month{font-size:17px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 </style>
 </head>
-<body>
-<div class="app">
-<header><div class="brand">CNN<span>LENDAR</span></div><div class="header-note">A little space to keep your days in order.</div></header>
-<div class="syncbar" id="syncbar">
-  <input id="authEmail" type="email" autocomplete="email" placeholder="Email">
-  <input id="authPassword" type="password" autocomplete="current-password" placeholder="Password">
-  <button class="primary" id="signInBtn" type="button">Log in</button>
-  <button id="signUpBtn" type="button">Create account</button>
-  <button id="signOutBtn" type="button" hidden>Log out</button>
-  <div class="sync-status" id="syncStatus">Not synced yet · Log in with the same account on each device.</div>
+<body><div class="shell">
+<header class="top"><div><div class="brand">huss<span>.</span></div><div class="tagline">A calmer way to get things done.</div></div>
+<div class="topright"><div class="status" id="syncStatus">Local mode · Sign in to sync across devices.</div><div class="auth" id="auth"><input id="email" type="email" placeholder="Email" autocomplete="email"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button class="btn primary" id="login">Log in</button><button class="btn soft" id="signup">Sign up</button><button class="btn plain hidden" id="logout">Log out</button></div></div></header>
+<nav class="tabs" aria-label="Main navigation"><button class="tab active" data-view="home">Overview</button><button class="tab" data-view="calendar">Calendar</button><button class="tab" data-view="tasks">Tasks</button><button class="tab" data-view="focus">Focus</button><button class="tab" data-view="insights">Insights</button></nav>
+<main id="view"></main>
 </div>
-<div class="layout">
-<main class="panel calendar">
-  <div class="cal-head"><div class="month-title" id="monthTitle"></div><div class="nav"><button id="prev" aria-label="Previous month">‹</button><button class="today-btn" id="todayBtn">Today</button><button id="next" aria-label="Next month">›</button></div></div>
-  <div class="weekdays"><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div><div>SUN</div></div>
-  <div class="days" id="days"></div>
-  <div class="legend">
-    <span><i class="dot" style="background:#6488e5"></i>Homework</span><span><i class="dot" style="background:#e6a23c"></i>Practice</span><span><i class="dot" style="background:#9670d7"></i>Project</span><span><i class="dot" style="background:#df6b6b"></i>Exam</span><span><i class="dot" style="background:#48a879"></i>Event</span>
-  </div>
-</main>
-<aside class="panel sidebar"><div class="side-title">NEXT DUE</div><div id="upcoming"></div></aside>
-</div>
-</div>
-<div class="modal-backdrop" id="backdrop">
-  <form class="modal" id="itemForm">
-    <h2 id="modalTitle">Add an item</h2><div class="modal-sub" id="modalDate"></div>
-    <label class="field"><span>Type</span><select id="type"><option value="HW">Homework</option><option value="PRACTICE">Practice</option><option value="PROJECT">Project</option><option value="EXAM">Exam</option><option value="EVENT">Event</option></select></label>
-    <label class="field"><span>Title</span><input id="title" maxlength="100" required placeholder="What do you need to do?"></label>
-    <label class="field"><span>Description (optional)</span><textarea id="description" maxlength="500" placeholder="Add a few details..."></textarea></label>
-    <div class="modal-actions"><button type="button" class="btn danger" id="deleteBtn" hidden>Delete</button><div class="right-actions"><button type="button" class="btn secondary" id="cancelBtn">Cancel</button><button type="submit" class="btn primary">Save</button></div></div>
-  </form>
-</div>
+<div class="modalbg" id="modalbg"><form class="modal" id="taskform"><h2 id="formtitle">Add a task</h2><div class="muted small" id="formdate"></div><div class="formgrid">
+<label class="field full"><span>Task name</span><input id="fTitle" maxlength="120" required placeholder="What needs to get done?"></label>
+<label class="field"><span>Type</span><select id="fType"><option value="HW">Homework</option><option value="PRACTICE">Practice</option><option value="PROJECT">Project</option><option value="EXAM">Exam</option><option value="EVENT">Event</option></select></label>
+<label class="field"><span>Subject</span><input id="fSubject" maxlength="40" placeholder="e.g. English"></label>
+<label class="field"><span>Due date</span><input id="fDate" type="date" required></label>
+<label class="field"><span>Priority</span><select id="fPriority"><option value="Medium">Medium</option><option value="High">High</option><option value="Low">Low</option></select></label>
+<label class="field"><span>Estimated time (minutes)</span><input id="fMinutes" type="number" min="5" max="1440" step="5" placeholder="e.g. 50"></label>
+<label class="field full"><span>Notes</span><textarea id="fDescription" maxlength="500" placeholder="Details, links, or reminders…"></textarea></label></div>
+<div class="modalfoot"><button type="button" class="btn danger hidden" id="deleteTask">Delete</button><div><button type="button" class="btn plain" id="cancel">Cancel</button><button class="btn primary" type="submit">Save task</button></div></div></form></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-(()=> {
-'use strict';
-const STORE='cnnlendar-items-v2';
-const SUPABASE_URL='https://dhzgrxubwynbpdyxcduj.supabase.co';
-const SUPABASE_KEY='sb_publishable_32i9APU531HVGJFpFzwNig_OXww1QHO';
-const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=null, realtimeChannel=null, applyingRemote=false;
-const typeNames={HW:'HOMEWORK',PRACTICE:'PRACTICE',PROJECT:'PROJECT',EXAM:'EXAM',EVENT:'EVENT'};
-const classNames={HW:'hw',PRACTICE:'practice',PROJECT:'project',EXAM:'exam',EVENT:'event-type-card'};
-const checkable=new Set(['HW','PRACTICE','PROJECT']);
-let items=loadItems(), view=new Date(), selectedDate='', editingId=null;
-const $=id=>document.getElementById(id);
-function loadItems(){try{const v=JSON.parse(localStorage.getItem(STORE)||'{}');return v&&typeof v==='object'?v:{}}catch(e){return {}}}
-function save(){localStorage.setItem(STORE,JSON.stringify(items));render();if(currentUser&&!applyingRemote)pushCloud()}
-function setStatus(message){$('syncStatus').textContent=message}
-async function pushCloud(){
- try{setStatus('Saving to your account…');const {error}=await supabase.from('user_calendars').upsert({user_id:currentUser.id,data:items,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;setStatus('Synced · Your calendar is saved to the cloud.')}
- catch(e){setStatus('Sync error: '+e.message+' · Check the Supabase table setup.')}
-}
-async function syncCloud(user){
- currentUser=user;
- $('authEmail').hidden=true;$('authPassword').hidden=true;$('signInBtn').hidden=true;$('signUpBtn').hidden=true;$('signOutBtn').hidden=false;
- setStatus('Loading your calendar…');
- try{
-  const {data,error}=await supabase.from('user_calendars').select('data').eq('user_id',user.id).maybeSingle();
-  if(error)throw error;
-  if(data&&data.data&&typeof data.data==='object'){applyingRemote=true;items=data.data;localStorage.setItem(STORE,JSON.stringify(items));applyingRemote=false;render();setStatus('Synced · Signed in as '+user.email)}
-  else {await pushCloud();setStatus('Your existing calendar has been copied to the cloud.')}
-  if(realtimeChannel)await supabase.removeChannel(realtimeChannel);
-  realtimeChannel=supabase.channel('calendar-'+user.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'user_calendars',filter:'user_id=eq.'+user.id},payload=>{
-   if(payload.new&&payload.new.data){applyingRemote=true;items=payload.new.data;localStorage.setItem(STORE,JSON.stringify(items));render();applyingRemote=false;setStatus('Synced · Updated from another device')}
-  }).subscribe();
- }catch(e){applyingRemote=false;setStatus('Could not sync: '+e.message)}
-}
-$('signInBtn').addEventListener('click',async()=>{const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||!password){setStatus('Enter your email and password first.');return}setStatus('Logging in…');const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error){setStatus(error.message);return}await syncCloud(data.user)});
-$('signUpBtn').addEventListener('click',async()=>{const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||password.length<6){setStatus('Enter an email and a password with at least 6 characters.');return}setStatus('Creating your account…');const {data,error}=await supabase.auth.signUp({email,password});if(error){setStatus(error.message);return}if(data.session)await syncCloud(data.user);else setStatus('Account created. Check your email to confirm, then log in here.')});
-$('signOutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();if(realtimeChannel)await supabase.removeChannel(realtimeChannel);currentUser=null;$('authEmail').hidden=false;$('authPassword').hidden=false;$('signInBtn').hidden=false;$('signUpBtn').hidden=false;$('signOutBtn').hidden=true;setStatus('Logged out · This device still has its local copy.')});
-supabase.auth.getSession().then(({data})=>{if(data.session)syncCloud(data.session.user)});
-function pad(n){return String(n).padStart(2,'0')}
-function key(d){return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}
-function dateFromKey(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
-function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){
- const year=view.getFullYear(),month=view.getMonth(),first=new Date(year,month,1),start=(first.getDay()+6)%7;
- $('monthTitle').textContent=first.toLocaleDateString(undefined,{month:'long',year:'numeric'});
- const today=key(new Date()),gridStart=new Date(year,month,1-start),days=$('days');days.innerHTML='';
- for(let i=0;i<42;i++){
-  const d=new Date(gridStart);d.setDate(gridStart.getDate()+i);const k=key(d),cell=document.createElement('section');
-  cell.className='day'+(d.getMonth()!==month?' other':'')+(k===today?' today':'');
-  const top=document.createElement('div');top.className='day-top';top.innerHTML=`<span>${d.getDate()}</span>`;
-  const add=document.createElement('button');add.className='add-mini';add.type='button';add.textContent='+';add.title='Add item';add.addEventListener('click',()=>openModal(k));top.append(add);cell.append(top);
-  (items[k]||[]).forEach(item=>{
-   const card=document.createElement('div');card.className=`event ${classNames[item.type]||'hw'}${item.completed?' done':''}`;
-   const type=document.createElement('div');type.className='event-type';type.textContent=typeNames[item.type]||'HOMEWORK';
-   const title=document.createElement('div');title.className='event-title';title.textContent=item.title;
-   card.append(type,title);
-   if(checkable.has(item.type)){const check=document.createElement('input');check.type='checkbox';check.className='event-check';check.checked=!!item.completed;check.title=item.completed?'Completed':'Mark complete';check.setAttribute('aria-label','Mark '+item.title+' complete');check.addEventListener('click',e=>e.stopPropagation());check.addEventListener('change',()=>{item.completed=check.checked;save()});card.append(check)}
-   if(item.description){const desc=document.createElement('div');desc.className='event-desc';desc.textContent=item.description;card.append(desc)}
-   const del=document.createElement('button');del.type='button';del.className='event-delete';del.textContent='×';del.title='Delete';del.addEventListener('click',e=>{e.stopPropagation();if(confirm('Delete this item?'))removeItem(k,item.id)});card.addEventListener('click',()=>openModal(k,item));card.append(del);cell.append(card);
-  });
-  cell.addEventListener('dblclick',e=>{if(e.target===cell||e.target===top||e.target===top.firstChild)openModal(k)});days.append(cell);
- }
- renderUpcoming(today);
-}
-function renderUpcoming(today){
- const all=Object.entries(items).flatMap(([date,list])=>list.filter(x=>!x.completed).map(x=>({...x,date}))).filter(x=>x.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
- const box=$('upcoming');box.innerHTML='';
- if(!all.length){box.innerHTML='<div class="empty">Nothing coming up. Enjoy the breathing room ✨</div>';return}
- all.slice(0,8).forEach(x=>{const row=document.createElement('div');row.className='upcoming';const date=document.createElement('div');date.className='up-date';date.textContent=dateFromKey(x.date).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});const title=document.createElement('div');title.className='up-title';title.textContent=x.title;const tag=document.createElement('div');tag.className='up-tag';tag.textContent=typeNames[x.type]||'HOMEWORK';row.append(date,title,tag);row.addEventListener('click',()=>{view=dateFromKey(x.date);render();openModal(x.date,x)});box.append(row)});
-}
-function openModal(date,item=null){
- selectedDate=date;editingId=item?item.id:null;$('modalTitle').textContent=item?'Edit item':'Add an item';$('modalDate').textContent=dateFromKey(date).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
- $('type').value=item?.type||'HW';$('title').value=item?.title||'';$('description').value=item?.description||'';$('deleteBtn').hidden=!item;$('backdrop').classList.add('show');$('title').focus();
-}
-function closeModal(){$('backdrop').classList.remove('show');$('itemForm').reset();editingId=null}
-function removeItem(date,id){items[date]=(items[date]||[]).filter(x=>x.id!==id);if(!items[date].length)delete items[date];save();closeModal()}
-$('itemForm').addEventListener('submit',e=>{e.preventDefault();const title=$('title').value.trim();if(!title)return;const list=items[selectedDate]||[];if(editingId){const item=list.find(x=>x.id===editingId);if(item){item.type=$('type').value;item.title=title;item.description=$('description').value.trim()}}else{list.push({id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),type:$('type').value,title,description:$('description').value.trim(),completed:false});items[selectedDate]=list}save();closeModal()});
-$('deleteBtn').addEventListener('click',()=>{if(editingId&&confirm('Delete this item?'))removeItem(selectedDate,editingId)});
-$('cancelBtn').addEventListener('click',closeModal);$('backdrop').addEventListener('click',e=>{if(e.target===$('backdrop'))closeModal()});
-$('prev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);render()});
-$('next').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);render()});
-$('todayBtn').addEventListener('click',()=>{view=new Date();render()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+(()=>{'use strict';
+const STORE='cnnlendar-items-v2',PREF='huss-preferences-v1',URL='https://dhzgrxubwynbpdyxcduj.supabase.co',KEY='sb_publishable_32i9APU531HVGJFpFzwNig_OXww1QHO';
+const db=window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id);
+const names={HW:'Homework',PRACTICE:'Practice',PROJECT:'Project',EXAM:'Exam',EVENT:'Event'},classes={HW:'hw',PRACTICE:'practice',PROJECT:'project',EXAM:'exam',EVENT:'event'};
+let items=load(),view='home',month=new Date(),chosenDate='',editId=null,user=null,channel=null,remote=false;
+let prefs=JSON.parse(localStorage.getItem(PREF)||'{}'),timer={mode:'focus',remaining:50*60,running:false,until:0,interval:null};
+function load(){try{let x=JSON.parse(localStorage.getItem(STORE)||'{}');return x&&typeof x==='object'?x:{}}catch{return {}}}
+function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dateObj(s){let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function allTasks(){return Object.entries(items).filter(([d,v])=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Array.isArray(v)).flatMap(([date,list])=>list.map(x=>({...x,date}))).sort((a,b)=>a.date.localeCompare(b.date))}
+function persist(){localStorage.setItem(STORE,JSON.stringify(items));render();if(user&&!remote)push()}
+function status(s){$('syncStatus').textContent=s}
+async function push(){try{status('Saving…');let {error}=await db.from('user_calendars').upsert({user_id:user.id,data:items,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;status('Synced · Your calendar is up to date.')}catch(e){status('Sync issue: '+e.message)}}
+async function loadCloud(u){user=u;$('email').classList.add('hidden');$('password').classList.add('hidden');$('login').classList.add('hidden');$('signup').classList.add('hidden');$('logout').classList.remove('hidden');status('Loading your saved calendar…');try{let {data,error}=await db.from('user_calendars').select('data').eq('user_id',u.id).maybeSingle();if(error)throw error;if(data?.data&&typeof data.data==='object'){remote=true;items=data.data;localStorage.setItem(STORE,JSON.stringify(items));remote=false;render();status('Synced · '+u.email)}else{await push();status('Your current calendar has been saved to the cloud.')}if(channel)await db.removeChannel(channel);channel=db.channel('huss-'+u.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'user_calendars',filter:'user_id=eq.'+u.id},p=>{if(p.new?.data){remote=true;items=p.new.data;localStorage.setItem(STORE,JSON.stringify(items));remote=false;render();status('Updated from another device')}}).subscribe()}catch(e){remote=false;status('Could not sync: '+e.message)}}
+$('login').onclick=async()=>{let e=$('email').value.trim(),p=$('password').value;if(!e||!p){status('Enter your email and password.');return}status('Logging in…');let {data,error}=await db.auth.signInWithPassword({email:e,password:p});if(error)status(error.message);else loadCloud(data.user)};
+$('signup').onclick=async()=>{let e=$('email').value.trim(),p=$('password').value;if(!e||p.length<6){status('Enter an email and password of at least 6 characters.');return}status('Creating account…');let {data,error}=await db.auth.signUp({email:e,password:p});if(error)status(error.message);else if(data.session)loadCloud(data.user);else status('Check your email to confirm your account, then log in.')};
+$('logout').onclick=async()=>{await db.auth.signOut();if(channel)await db.removeChannel(channel);user=null;$('email').classList.remove('hidden');$('password').classList.remove('hidden');$('login').classList.remove('hidden');$('signup').classList.remove('hidden');$('logout').classList.add('hidden');status('Logged out · Local copy remains on this device.')};
+db.auth.getSession().then(({data})=>{if(data.session)loadCloud(data.session.user)});
+function setView(v){view=v;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===v));render()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+function openForm(date=null,item=null){chosenDate=date||dateKey(new Date());editId=item?.id||null;$('formtitle').textContent=item?'Edit task':'Add a task';$('formdate').textContent=item?'Update the details below.':'Add a task to your calendar.';$('fTitle').value=item?.title||'';$('fType').value=item?.type||'HW';$('fSubject').value=item?.subject||'';$('fDate').value=chosenDate;$('fPriority').value=item?.priority||'Medium';$('fMinutes').value=item?.minutes||'';$('fDescription').value=item?.description||'';$('deleteTask').classList.toggle('hidden',!item);$('modalbg').classList.add('show');$('fTitle').focus()}
+function closeForm(){$('modalbg').classList.remove('show');$('taskform').reset();editId=null}
+$('cancel').onclick=closeForm;$('modalbg').onclick=e=>{if(e.target===$('modalbg'))closeForm()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeForm()});
+$('taskform').onsubmit=e=>{e.preventDefault();let d=$('fDate').value,title=$('fTitle').value.trim();if(!d||!title)return;let list=items[d]||[];let data={type:$('fType').value,title,subject:$('fSubject').value.trim(),priority:$('fPriority').value,minutes:Number($('fMinutes').value)||0,description:$('fDescription').value.trim()};if(editId){let source=items[chosenDate]||[],old=source.find(x=>x.id===editId);if(old){if(d!==chosenDate){items[chosenDate]=source.filter(x=>x.id!==editId);if(!items[chosenDate].length)delete items[chosenDate];(items[d]||(items[d]=[])).push(Object.assign(old,data))}else Object.assign(old,data)}}else{list.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),...data,completed:false});items[d]=list}persist();closeForm()};
+function deleteItem(d,id){items[d]=(items[d]||[]).filter(x=>x.id!==id);if(!items[d].length)delete items[d];persist();closeForm()}
+$('deleteTask').onclick=()=>{if(editId&&confirm('Delete this task?'))deleteItem(chosenDate,editId)};
+function toggleDone(d,id,checked){let x=(items[d]||[]).find(t=>t.id===id);if(x){x.completed=checked;persist()}}
+function taskHTML(t){return '<div class="task '+(t.completed?'done':'')+'"><input type="checkbox" '+(t.completed?'checked':'')+' aria-label="Complete task" data-check="'+esc(t.id)+'" data-date="'+t.date+'"><div class="taskmain"><div class="tasktitle">'+esc(t.title)+'</div><div class="taskmeta">'+esc(names[t.type]||'Task')+(t.subject?' · '+esc(t.subject):'')+' · Due '+dateObj(t.date).toLocaleDateString(undefined,{day:'numeric',month:'short'})+(t.minutes?' · '+t.minutes+' min':'')+'</div></div><span class="pill">'+esc(t.priority||'Medium')+'</span><button class="iconbtn" data-edit="'+esc(t.id)+'" data-date="'+t.date+'" aria-label="Edit task">Edit</button></div>'}
+function wireTasks(){document.querySelectorAll('[data-check]').forEach(x=>x.onchange=()=>toggleDone(x.dataset.date,x.dataset.check,x.checked));document.querySelectorAll('[data-edit]').forEach(x=>x.onclick=()=>{let t=(items[x.dataset.date]||[]).find(y=>y.id===x.dataset.edit);if(t)openForm(x.dataset.date,t)})}
+function calendarHTML(){let y=month.getFullYear(),m=month.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+6)%7,start=new Date(y,m,1-offset),today=dateKey(new Date()),html='<div class="panel"><div class="cal-head"><div class="month">'+first.toLocaleDateString('en-US',{month:'long',year:'numeric'})+'</div><div class="nav"><button id="prev">‹</button><button id="today">Today</button><button id="next">›</button></div></div><div class="weekdays">'+['MON','TUE','WED','THU','FRI','SAT','SUN'].map(x=>'<div>'+x+'</div>').join('')+'</div><div class="days">';for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let k=dateKey(d),list=items[k]||[];html+='<section class="day '+(d.getMonth()!==m?'other ':'')+(k===today?'today':'')+'"><div class="daytop"><span>'+d.getDate()+'</span><button class="miniadd" data-add="'+k+'">+</button></div>'+list.map(t=>'<div class="event '+(classes[t.type]||'hw')+' '+(t.completed?'done':'')+'" data-edit="'+esc(t.id)+'" data-date="'+k+'"><b>'+esc(t.title)+'</b>'+(t.subject?'<small>'+esc(t.subject)+'</small>':'')+'</div>').join('')+'</section>'}return html+'</div></div>'}
+function upcomingHTML(limit=6){let today=dateKey(new Date()),arr=allTasks().filter(t=>!t.completed&&t.date>=today).slice(0,limit);return '<div class="panel"><div class="sectionhead"><h2>Coming up</h2><span class="pill">'+arr.length+' upcoming</span></div>'+(arr.length?arr.map(t=>'<div class="upcoming" data-edit="'+esc(t.id)+'" data-date="'+t.date+'"><div class="date">'+dateObj(t.date).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})+'</div><b>'+esc(t.title)+'</b><span class="muted small">'+esc(t.subject||names[t.type]||'Task')+'</span></div>').join(''):'<div class="empty">Nothing due soon. Enjoy the breathing room ✨</div>')+'</div>'}
+function bindCalendar(){['prev','next','today'].forEach(id=>{let b=$(id);if(b)b.onclick=()=>{month=id==='today'?new Date():new Date(month.getFullYear(),month.getMonth()+(id==='prev'?-1:1),1);render()}});document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>openForm(b.dataset.add));document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{let t=(items[b.dataset.date]||[]).find(x=>x.id===b.dataset.edit);if(t)openForm(b.dataset.date,t)})}
+function renderHome(){let a=allTasks(),done=a.filter(x=>x.completed).length,pct=a.length?Math.round(done/a.length*100):0,today=dateKey(new Date()),due=a.filter(x=>!x.completed&&x.date<today).length,mins=a.reduce((s,x)=>s+(x.completed?Number(x.minutes)||0:0),0);$('view').innerHTML='<div class="stats"><div class="stat"><div class="n">'+a.length+'</div><div class="k">Total tasks</div></div><div class="stat"><div class="n">'+(a.length-done)+'</div><div class="k">Still in progress</div></div><div class="stat"><div class="n">'+due+'</div><div class="k">Overdue tasks</div></div><div class="stat"><div class="n">'+Math.round(mins/60*10)/10+'h</div><div class="k">Estimated completed time</div></div></div><div class="grid"><div class="stack"><div class="panel"><div class="sectionhead"><div><h2>Your progress</h2><div class="muted small">'+done+' of '+a.length+' tasks completed</div></div><button class="btn soft" id="addHome">+ Add task</button></div><div class="progress"><i style="width:'+pct+'%"></i></div><div class="muted small" style="margin-top:8px">'+pct+'% complete</div></div>'+calendarHTML()+'</div><div class="stack">'+upcomingHTML()+'<div class="panel"><h2>A small reminder</h2><p class="muted small">You do not have to finish everything at once. Pick one task, give it your attention, and start there.</p><button class="btn soft" id="focusHome">Start a focus session</button></div></div></div>';bindCalendar();$('addHome').onclick=()=>openForm();$('focusHome').onclick=()=>setView('focus')}
+function renderCalendar(){ $('view').innerHTML=calendarHTML()+'<div class="muted small" style="margin:10px 4px">Tip: select + to add a task, or click an existing item to edit it.</div>';bindCalendar()}
+function renderTasks(){let a=allTasks(),filter=prefs.filter||'all';$('view').innerHTML='<div class="panel"><div class="sectionhead"><div><h2>All tasks</h2><div class="muted small">Keep assignments, practice and projects in one place.</div></div><button class="btn primary" id="addTask">+ Add task</button></div><div class="tabs" style="margin:0 0 12px"><button class="tab '+(filter==='all'?'active':'')+'" data-filter="all">All</button><button class="tab '+(filter==='active'?'active':'')+'" data-filter="active">Active</button><button class="tab '+(filter==='done'?'active':'')+'" data-filter="done">Completed</button></div><div class="tasklist">'+(a.filter(t=>filter==='all'||(filter==='done'?t.completed:!t.completed)).map(taskHTML).join('')||'<div class="empty">No tasks here yet. Add one to get started.</div>')+'</div></div>'; $('addTask').onclick=()=>openForm();document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{prefs.filter=b.dataset.filter;localStorage.setItem(PREF,JSON.stringify(prefs));render()});wireTasks()}
+function renderFocus(){let label=timer.mode==='focus'?'FOCUS SESSION':'SHORT BREAK',min=Math.floor(timer.remaining/60),sec=timer.remaining%60;$('view').innerHTML='<div class="grid"><div class="panel timer"><div class="timerlabel">'+label+'</div><div class="clock" id="clock">'+String(min).padStart(2,'0')+':'+String(sec).padStart(2,'0')+'</div><div class="timerhint">'+(timer.mode==='focus'?'One thing at a time. You’ve got this.':'Take a breath, stretch, and rest your eyes.')+'</div><div class="timerbuttons"><button class="btn primary" id="startTimer">'+(timer.running?'Pause':'Start')+'</button><button class="btn plain" id="resetTimer">Reset</button><button class="btn soft" id="skipTimer">Switch session</button></div><div class="notice">Default rhythm: 50 minutes of focus, then a 10-minute break. The timer keeps its place if you switch tabs.</div></div><div class="panel"><h2>How to use Focus</h2><p class="muted small">Choose one task before you begin. Silence distractions, work until the timer ends, then take your break.</p><p class="muted small">The timer does not automatically mark any task as completed.</p></div></div>';$('startTimer').onclick=()=>{if(timer.running){timer.remaining=Math.max(0,Math.ceil((timer.until-Date.now())/1000));timer.running=false;clearInterval(timer.interval)}else{timer.running=true;timer.until=Date.now()+timer.remaining*1000;timer.interval=setInterval(tick,250)}renderFocus()};$('resetTimer').onclick=()=>{timer.running=false;clearInterval(timer.interval);timer.remaining=timer.mode==='focus'?3000:600;renderFocus()};$('skipTimer').onclick=()=>{timer.running=false;clearInterval(timer.interval);timer.mode=timer.mode==='focus'?'break':'focus';timer.remaining=timer.mode==='focus'?3000:600;renderFocus()}}
+function tick(){timer.remaining=Math.max(0,Math.ceil((timer.until-Date.now())/1000));let c=$('clock');if(c)c.textContent=String(Math.floor(timer.remaining/60)).padStart(2,'0')+':'+String(timer.remaining%60).padStart(2,'0');if(timer.remaining<=0){timer.running=false;clearInterval(timer.interval);timer.mode=timer.mode==='focus'?'break':'focus';timer.remaining=timer.mode==='focus'?3000:600;renderFocus();if('Notification'in window&&Notification.permission==='granted')new Notification('Huss Focus',{body:'Your '+(timer.mode==='break'?'break':'focus session')+' is ready.'})}}
+function renderInsights(){let a=allTasks(),done=a.filter(t=>t.completed),subjects={};done.forEach(t=>{let s=t.subject||'Unsorted';subjects[s]=(subjects[s]||0)+(Number(t.minutes)||0)});let max=Math.max(1,...Object.values(subjects));$('view').innerHTML='<div class="grid"><div class="panel"><div class="sectionhead"><h2>Study overview</h2><span class="pill">All time</span></div><div class="stats" style="grid-template-columns:repeat(2,1fr)"><div class="stat"><div class="n">'+done.length+'</div><div class="k">Completed tasks</div></div><div class="stat"><div class="n">'+Math.round(done.reduce((s,t)=>s+(Number(t.minutes)||0),0)/60*10)/10+'h</div><div class="k">Estimated study time</div></div></div><h2 style="margin:20px 0 12px">Time by subject</h2>'+(Object.keys(subjects).length?Object.entries(subjects).sort((a,b)=>b[1]-a[1]).map(([s,n])=>'<div class="subjectrow"><span>'+esc(s)+'</span><div class="bar"><i style="width:'+n/max*100+'%"></i></div><span class="muted small">'+n+'m</span></div>').join(''):'<div class="empty">Add subjects and estimated minutes to your tasks to see a breakdown here.</div>')+'</div><div class="panel"><h2>Completion rate</h2><div class="clock" style="font-size:48px;letter-spacing:-2px">'+(a.length?Math.round(done.length/a.length*100):0)+'%</div><p class="muted small">'+done.length+' completed out of '+a.length+' tasks. Small steps add up.</p><div class="progress"><i style="width:'+(a.length?done.length/a.length*100:0)+'%"></i></div><div class="notice">Study time is estimated from the durations you enter and tasks you mark complete. It is not measured automatically.</div></div></div>'}
+function render(){if(view==='home')renderHome();else if(view==='calendar')renderCalendar();else if(view==='tasks')renderTasks();else if(view==='focus')renderFocus();else renderInsights()}
 render();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
